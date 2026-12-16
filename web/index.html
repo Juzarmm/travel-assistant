@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Travel Assistant</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <h1>Travel Assistant</h1>
+      <p class="lead">Tell me where you go and when. I check the weather and build a day plan.</p>
+    </header>
+
+    <form id="trip-form" class="chat">
+      <label for="destination">Where do you go?</label>
+      <input id="destination" name="destination" type="text" placeholder="Lisbon" required maxlength="80">
+
+      <div class="row">
+        <div>
+          <label for="start_date">First day</label>
+          <input id="start_date" name="start_date" type="date" required>
+        </div>
+        <div>
+          <label for="days">Days</label>
+          <input id="days" name="days" type="number" min="1" max="14" value="3" required>
+        </div>
+      </div>
+
+      <fieldset>
+        <legend>What do you like?</legend>
+        <label class="check"><input type="checkbox" name="interest" value="food" checked> Food</label>
+        <label class="check"><input type="checkbox" name="interest" value="history" checked> History</label>
+        <label class="check"><input type="checkbox" name="interest" value="nature" checked> Nature</label>
+        <label class="check"><input type="checkbox" name="interest" value="shopping"> Shopping</label>
+        <label class="check"><input type="checkbox" name="interest" value="art"> Art</label>
+      </fieldset>
+
+      <button type="submit" id="send">Build my plan</button>
+    </form>
+
+    <p id="status" class="status" role="status"></p>
+    <section id="result" class="result" hidden></section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
